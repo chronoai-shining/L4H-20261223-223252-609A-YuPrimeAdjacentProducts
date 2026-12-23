@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order zero the input list is empty and at order one it is the singleton.",
+      "clause": "labels",
+      "conclusion": "The listing generates the required linear orders over the same vertex set.",
+      "definitions": "The enumerated starting list begins with one and contains each consecutive label once.",
+      "dependencies": "The permutation enumeration for a list of distinct elements has no repeated output.",
+      "hypotheses": "Valid orders are permutations of that list, preserving every label without repetition.",
+      "nonvacuity": "At order three the possible arguments are the six orders of the three labels.",
+      "quantifiers": "Each natural order fixes exactly the positive labels through that order.",
+      "scope_and_credit": "The labels and their convention match the fixed sequence name on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton lists have no pair to test and pass automatically.",
+      "clause": "test",
+      "conclusion": "A pair is allowed exactly when the shifted product is prime.",
+      "definitions": "Multiply the two positive labels, add one, and test mathematical primality.",
+      "dependencies": "Natural multiplication, addition and primality suffice; the predicate is symmetric.",
+      "hypotheses": "The condition applies to every adjacency in an actually selected linear permutation.",
+      "nonvacuity": "The labels five and two have shifted product eleven, giving an allowed edge.",
+      "quantifiers": "Each neighboring pair of labels is tested in the fixed natural-number domain.",
+      "scope_and_credit": "The test is explicitly written on line five of the fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero and one labels there are no positions with a successor.",
+      "clause": "chain",
+      "conclusion": "A valid order passes each consecutive test and needs no final return edge.",
+      "definitions": "The chain predicate applies to consecutive entries only, without identifying endpoints.",
+      "dependencies": "List chain stores the local relation and does not add a separate cyclic constraint.",
+      "hypotheses": "The list must be an order of the intended labels for the source count.",
+      "nonvacuity": "The first order-five example passes although connecting its final and initial entries would give sixteen.",
+      "quantifiers": "The adjacency test runs throughout the list wherever there is a successor entry.",
+      "scope_and_credit": "The index interval in line five and the example together fix the linear interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the empty order appears once and its test is vacuous.",
+      "clause": "count",
+      "conclusion": "The output is the natural length of the full filtered collection of orders.",
+      "definitions": "The filter retains exactly the orders passing the prime adjacency chain.",
+      "dependencies": "Permutation enumeration and filtering provide the same value as the fixed external count definition.",
+      "hypotheses": "Distinct labels ensure each generated order appears exactly once, including reversals.",
+      "nonvacuity": "At order five the two displayed orders and their distinct reversals are all retained.",
+      "quantifiers": "For every size the count uses the full list of permutations before filtering.",
+      "scope_and_credit": "The count definition is line five and the reversal convention is explicit on line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty order settles zero and the singleton settles one with no prime tests.",
+      "clause": "sizes",
+      "conclusion": "The proposition demands strict positivity separately at every nonnegative size.",
+      "definitions": "The count is the same count of linear prime chains defined by the surrounding clauses.",
+      "dependencies": "The exact count definition agrees with the pinned external definition and its positivity equivalence.",
+      "hypotheses": "There is no hypothesis imposing parity, endpoint values or a preselected valid order.",
+      "nonvacuity": "The original table and prior existence proofs give concrete instances within the universal domain.",
+      "quantifiers": "The conjecture quantifies every natural size with no upper cutoff.",
+      "scope_and_credit": "The fourth sentence of line six is Ethan Yu’s universal conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty case is covered and the finite data alone leave the universal conclusion unresolved.",
+      "clause": "existence",
+      "conclusion": "The target gives existence rather than a particular construction or a count formula.",
+      "definitions": "Positivity of the finite count is equivalent to existence of a valid linear order.",
+      "dependencies": "The pinned finite-path result supplies orders through five thousand but its large-size reduction has unresolved premises.",
+      "hypotheses": "The order must be a permutation whose every adjacent shifted product passes.",
+      "nonvacuity": "The five-label witness has a composite wraparound value, confirming that a circular condition would be stronger.",
+      "quantifiers": "The required witness may vary independently for each natural size.",
+      "scope_and_credit": "The original open statement is credited to Ethan Yu; later checked finite work is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1f74d11e10b1a110d4ec404b201af38aa665fd6da8445b6f2a0af4dd6d49267",
+  "repository": "lean4human/L4H-20261223-223252-609A-YuPrimeAdjacentProducts",
+  "reviewer_operation": "site-review-voecT3CaLLbetMTg-fDti24TXMMyCRR38HHnPYzMc4k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full quantifier is over all nonnegative sizes and the witness may vary with size. The exact prior formal conjecture has a placeholder and the pinned independent results verify only finite ranges or conditional extensions. They do not establish the full statement. The fixed original, the English and Chinese statements, the hypotheses and the complete frozen target were compared and the manuscript and Lean digests match.",
+  "source_digest": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0",
+  "target_id": "proposition"
+}
