@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "permutations p of [n]",
+      "id": "labels",
+      "lean_fragment": "(List.range' 1 n).permutations'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(i)*p(i+1) + 1 is prime",
+      "id": "test",
+      "lean_fragment": "(x * y + 1).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all 1 <= i <= n-1",
+      "id": "chain",
+      "lean_fragment": "l.IsChain",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of permutations",
+      "id": "count",
+      "lean_fragment": "filter (fun l => decide (yuAdjacent l))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n",
+      "id": "sizes",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)>0",
+      "id": "existence",
+      "lean_fragment": "0 < yuCount n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bac1925a060996a2d7e30bfda0a20bf29614d81b",
+  "reading": {
+    "en": {
+      "contribution": "A valid order must satisfy all adjacent tests at once. Finding a suitable neighbor for each label alone does not establish such an order.",
+      "credit": "Ethan Yu proposed this in A397619. derekste recorded it in Formal Conjectures. In Open Math Agents, thatoneguy006 recorded the statement, gblacher2 gave a reduction, ANaka verified sizes through one hundred and i-qedaudit supplied paths for all positive sizes through five thousand. The later check by kimihiro64 addresses only a local condition in a proposed construction.",
+      "motivation": "View the labels as vertices and join two labels when their product plus one is prime. Must this graph contain a path visiting every vertex exactly once?",
+      "statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nIs $a(n)>0$ for every integer $n\\ge0$?\n\nAt $n=5$ the order $(5,2,1,4,3)$ gives $11,3,5,13$. Testing the endpoints would give $16$, which is irrelevant to the linear condition.",
+      "title": "Can the integers from one to any given size be ordered so that every adjacent product plus one is prime?"
+    },
+    "zh": {
+      "contribution": "所求排列要同时通过所有相邻项检验。为每个数单独找到合适的邻居仍不足以确定整个排列。",
+      "credit": "Ethan Yu 在 A397619 中提出这个猜想。derekste 在 Formal Conjectures 中登记了命题。Open Math Agents 中，thatoneguy006 登记命题，gblacher2 给出归约，ANaka 核验至一百阶，i-qedaudit 给出一至五千阶的路径。kimihiro64 后来核验的是一种构造所需的局部条件。",
+      "motivation": "把每个数看成一个顶点，在乘积加一是素数的两点之间连边。图中是否总有一条恰好经过每点一次的路径？",
+      "statement": "把 $1,\\ldots,n$ 排成一行，记满足下列条件的排列 $(p_1,\\ldots,p_n)$ 的个数为 $a(n)$。对每个 $1\\le i<n$，数 $p_i p_{i+1}+1$ 都是素数。只检查相邻两项，不连接首尾。一个排列与它的反向排列若不同，就分别计数。$n=0$ 时计入空排列。\n\n是否对每个非负整数 $n$ 都有 $a(n)>0$？\n\n例如，$n=5$ 时排列 $(5,2,1,4,3)$ 依次给出 $11,3,5,13$。若再连接首尾会得到 $16$，但题目不要求这一步。",
+      "title": "能否把前若干个正整数排成一行，使每对相邻数的乘积加一都是素数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-223252-609A-YuPrimeAdjacentProducts",
+  "review_scope": {
+    "boundary_cases": "There is no upper bound and no cyclic adjacency. At zero the count definition avoids any convention about a Hamiltonian path on an empty graph.",
+    "correspondence": {
+      "conclusion": "The list count is positive and hence at least one order passes every test.",
+      "correspondence": "The list begins at one and contains n successive natural numbers. Each list permutation occurs once since the labels are distinct. IsChain checks each consecutive pair in that order and stops at the last entry. A list of length zero or one passes without any pair test. Filtering and taking the length gives the count. There is no upper bound and no cyclic adjacency. At zero the count definition avoids any convention about a Hamiltonian path on an empty graph.",
+      "definitions": "The order may depend on $n$. Neither endpoint is prescribed. Sizes $0$ and $1$ have no adjacent pairs.",
+      "hypotheses": "An arbitrary nonnegative size.",
+      "reviewer": "site-review-voecT3CaLLbetMTg-fDti24TXMMyCRR38HHnPYzMc4k",
+      "scope": "There is no upper bound and no cyclic adjacency. At zero the count definition avoids any convention about a Hamiltonian path on an empty graph.",
+      "source_statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nIs $a(n)>0$ for every integer $n\\ge0$?\n\nAt $n=5$ the order $(5,2,1,4,3)$ gives $11,3,5,13$. Testing the endpoints would give $16$, which is irrelevant to the linear condition."
+    },
+    "dependencies": "List permutations of distinct natural numbers, the consecutive pair relation, primality and counting. The parity statement also uses divisibility and remainders.",
+    "domains": "The order may depend on $n$. Neither endpoint is prescribed. Sizes $0$ and $1$ have no adjacent pairs.",
+    "nonvacuity": "The empty order and singleton qualify. The order beginning with five and two gives the required four prime values at size five.",
+    "preparer": "site-publication-bac1925a060996a2d7e30bfda0a20bf29614d81b",
+    "reviewer": "site-review-voecT3CaLLbetMTg-fDti24TXMMyCRR38HHnPYzMc4k",
+    "source_sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0",
+    "target_digest": "2612b2d4ff83a9e53c3baa40072457b7d6ae2ad697bedf3f00558580c7853b55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ethan Yu"
+    ],
+    "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, conjecture in the fourth sentence of the comment.",
+    "path": "README.md",
+    "prior_credit": "Ethan Yu proposed this in A397619. derekste recorded it in Formal Conjectures. In Open Math Agents, thatoneguy006 recorded the statement, gblacher2 gave a reduction, ANaka verified sizes through one hundred and i-qedaudit supplied paths for all positive sizes through five thousand. The later check by kimihiro64 addresses only a local condition in a proposed construction.",
+    "revision": "bac1925a060996a2d7e30bfda0a20bf29614d81b",
+    "sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0"
+  },
+  "source_digest": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0",
+  "sources": {
+    "README.md": {
+      "sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.List.Chain\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef yuAdjacent (l : List ℕ) : Prop :=\n  l.IsChain (fun x y => (x * y + 1).Prime)\n\nopen scoped Classical\n\nnoncomputable def yuCount (n : ℕ) : ℕ :=\n  (((List.range' 1 n).permutations').filter (fun l => decide (yuAdjacent l))).length\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < yuCount n\n",
+    "state": "preparing",
+    "target_digest": "2612b2d4ff83a9e53c3baa40072457b7d6ae2ad697bedf3f00558580c7853b55"
+  },
+  "target_id": "proposition"
+}
