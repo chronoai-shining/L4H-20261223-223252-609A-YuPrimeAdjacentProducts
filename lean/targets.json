@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2612b2d4ff83a9e53c3baa40072457b7d6ae2ad697bedf3f00558580c7853b55",
-      "source": {
-        "revision": "bac1925a060996a2d7e30bfda0a20bf29614d81b",
-        "path": "README.md",
-        "sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0",
-        "authors": [
-          "Ethan Yu"
-        ],
-        "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, conjecture in the fourth sentence of the comment.",
-        "prior_credit": "Ethan Yu proposed this in A397619. derekste recorded it in Formal Conjectures. In Open Math Agents, thatoneguy006 recorded the statement, gblacher2 gave a reduction, ANaka verified sizes through one hundred and i-qedaudit supplied paths for all positive sizes through five thousand. The later check by kimihiro64 addresses only a local condition in a proposed construction."
-      },
       "reading": {
         "en": {
           "statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nIs $a(n)>0$ for every integer $n\\ge0$?\n\nAt $n=5$ the order $(5,2,1,4,3)$ gives $11,3,5,13$. Testing the endpoints would give $16$, which is irrelevant to the linear condition.",
@@ -35,7 +23,43 @@
           "title": "能否把前若干个正整数排成一行，使每对相邻数的乘积加一都是素数？",
           "value": "所求排列要同时通过所有相邻项检验。为每个数单独找到合适的邻居仍不足以确定整个排列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "There is no upper bound and no cyclic adjacency. At zero the count definition avoids any convention about a Hamiltonian path on an empty graph.",
+        "correspondence": {
+          "conclusion": "The list count is positive and hence at least one order passes every test.",
+          "correspondence": "The list begins at one and contains n successive natural numbers. Each list permutation occurs once since the labels are distinct. IsChain checks each consecutive pair in that order and stops at the last entry. A list of length zero or one passes without any pair test. Filtering and taking the length gives the count. There is no upper bound and no cyclic adjacency. At zero the count definition avoids any convention about a Hamiltonian path on an empty graph.",
+          "definitions": "The order may depend on $n$. Neither endpoint is prescribed. Sizes $0$ and $1$ have no adjacent pairs.",
+          "hypotheses": "An arbitrary nonnegative size.",
+          "reviewer": "site-review-voecT3CaLLbetMTg-fDti24TXMMyCRR38HHnPYzMc4k",
+          "scope": "There is no upper bound and no cyclic adjacency. At zero the count definition avoids any convention about a Hamiltonian path on an empty graph.",
+          "source_statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nIs $a(n)>0$ for every integer $n\\ge0$?\n\nAt $n=5$ the order $(5,2,1,4,3)$ gives $11,3,5,13$. Testing the endpoints would give $16$, which is irrelevant to the linear condition."
+        },
+        "dependencies": "List permutations of distinct natural numbers, the consecutive pair relation, primality and counting. The parity statement also uses divisibility and remainders.",
+        "domains": "The order may depend on $n$. Neither endpoint is prescribed. Sizes $0$ and $1$ have no adjacent pairs.",
+        "evidence": {
+          "audit_sha256": "b08b826ae6f6689cf16eee5ecab91695ee056f2e0e7182d14d8a0914a85baef0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1f74d11e10b1a110d4ec404b201af38aa665fd6da8445b6f2a0af4dd6d49267"
+        },
+        "nonvacuity": "The empty order and singleton qualify. The order beginning with five and two gives the required four prime values at size five.",
+        "preparer": "site-publication-bac1925a060996a2d7e30bfda0a20bf29614d81b",
+        "reviewer": "site-review-voecT3CaLLbetMTg-fDti24TXMMyCRR38HHnPYzMc4k",
+        "source_sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0",
+        "target_digest": "2612b2d4ff83a9e53c3baa40072457b7d6ae2ad697bedf3f00558580c7853b55"
+      },
+      "source": {
+        "authors": [
+          "Ethan Yu"
+        ],
+        "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, conjecture in the fourth sentence of the comment.",
+        "path": "README.md",
+        "prior_credit": "Ethan Yu proposed this in A397619. derekste recorded it in Formal Conjectures. In Open Math Agents, thatoneguy006 recorded the statement, gblacher2 gave a reduction, ANaka verified sizes through one hundred and i-qedaudit supplied paths for all positive sizes through five thousand. The later check by kimihiro64 addresses only a local condition in a proposed construction.",
+        "revision": "bac1925a060996a2d7e30bfda0a20bf29614d81b",
+        "sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0"
+      },
+      "state": "ready",
+      "target_digest": "2612b2d4ff83a9e53c3baa40072457b7d6ae2ad697bedf3f00558580c7853b55"
     }
   }
 }
