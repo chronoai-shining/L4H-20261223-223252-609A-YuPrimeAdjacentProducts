@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-223252-609A-YuPrimeAdjacentProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2612b2d4ff83a9e53c3baa40072457b7d6ae2ad697bedf3f00558580c7853b55",
+      "source": {
+        "revision": "bac1925a060996a2d7e30bfda0a20bf29614d81b",
+        "path": "README.md",
+        "sha256": "cf88d8330e2fc93f2864113570c9a52d0425deeb0f62ec3b88d5ac4f7bd7c8d0",
+        "authors": [
+          "Ethan Yu"
+        ],
+        "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, conjecture in the fourth sentence of the comment.",
+        "prior_credit": "Ethan Yu proposed this in A397619. derekste recorded it in Formal Conjectures. In Open Math Agents, thatoneguy006 recorded the statement, gblacher2 gave a reduction, ANaka verified sizes through one hundred and i-qedaudit supplied paths for all positive sizes through five thousand. The later check by kimihiro64 addresses only a local condition in a proposed construction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nIs $a(n)>0$ for every integer $n\\ge0$?\n\nAt $n=5$ the order $(5,2,1,4,3)$ gives $11,3,5,13$. Testing the endpoints would give $16$, which is irrelevant to the linear condition.",
+          "title": "Can the integers from one to any given size be ordered so that every adjacent product plus one is prime?",
+          "value": "A valid order must satisfy all adjacent tests at once. Finding a suitable neighbor for each label alone does not establish such an order."
+        },
+        "zh": {
+          "statement": "把 $1,\\ldots,n$ 排成一行，记满足下列条件的排列 $(p_1,\\ldots,p_n)$ 的个数为 $a(n)$。对每个 $1\\le i<n$，数 $p_i p_{i+1}+1$ 都是素数。只检查相邻两项，不连接首尾。一个排列与它的反向排列若不同，就分别计数。$n=0$ 时计入空排列。\n\n是否对每个非负整数 $n$ 都有 $a(n)>0$？\n\n例如，$n=5$ 时排列 $(5,2,1,4,3)$ 依次给出 $11,3,5,13$。若再连接首尾会得到 $16$，但题目不要求这一步。",
+          "title": "能否把前若干个正整数排成一行，使每对相邻数的乘积加一都是素数？",
+          "value": "所求排列要同时通过所有相邻项检验。为每个数单独找到合适的邻居仍不足以确定整个排列。"
+        }
+      }
+    }
+  }
 }
