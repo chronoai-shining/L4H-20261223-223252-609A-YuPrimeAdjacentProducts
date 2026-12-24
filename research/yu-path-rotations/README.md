@@ -29,3 +29,9 @@ leanchecker -v ChunkedCertificate
 ```
 
 The declarations YuExtended.interval and YuExtended.reduce use only propext, Classical.choice and Quot.sound. The first covers orders 0 through 2048. The second reduces the universal proposition to the cases starting at 2049.
+
+## Lean certificate through 4096
+
+The 64 modules `YuChunk2048` through `YuChunk4064` check 32 consecutive insertions each. `YuInitial` derives the starting path from the earlier certificate. `YuAssembly3840` assembles all modules and proves `YuMore.interval_upto_4096` and `YuMore.reduction`. The latter reduces the original universal proposition to orders at least 4097. The independently generated tape and simpler trial-division replay are shared with the earlier 8192 experiment.
+
+The larger primality check uses `YuSmallProduct`, a fixed integer divisible by some prime factor of every integer from 2 to 4096. `YuSmallFactors00` through `YuSmallFactors31` prove the corresponding gcd inequalities. Compile `YuFactorRanges` before `YuMoreCore`. Compile the chunks after `YuMoreCore` and `YuInitial` after `ChunkedCertificate` and `YuMoreCore`. Compile the `YuAssembly` modules in increasing numerical order. Use the admitted Lean 4.35.0 and Mathlib pin, with `--memory=6500 -DmaxRecDepth=28000 -DmaxHeartbeats=4000000`. Run `leanchecker YuAssembly3840` with these modules on `LEAN_PATH`. The checked conclusions use `propext`, `Classical.choice` and `Quot.sound`.
